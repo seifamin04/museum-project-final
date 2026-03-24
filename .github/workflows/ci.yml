@@ -14,13 +14,23 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
-
-      - name: Install dependencies
+      # Frontend
+      - name: Install frontend dependencies
         run: npm install
 
-      - name: Run tests
-        run: echo "No tests yet"
+      - name: Run frontend lint
+        run: npm run lint
+
+      - name: Frontend security audit
+        run: npm audit --audit-level=high
+
+      # Backend
+      - name: Install backend dependencies
+        run: |
+          cd museum-backend
+          npm install
+
+      - name: Backend security audit
+        run: |
+          cd museum-backend
+          npm audit --audit-level=high
